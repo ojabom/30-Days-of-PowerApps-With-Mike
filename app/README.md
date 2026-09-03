@@ -1,8 +1,8 @@
 # App Packages and Checkpoints
 
-This folder is reserved for tested application artifacts.
+The version 1.0 course is intentionally build-from-scratch: each learner creates the Workplace Service Desk app in their own approved environment by following the daily lessons. No binary app or flow export is required to complete the course.
 
-## Planned contents
+Future sanitised checkpoint packages may use this structure:
 
 ```text
 app/
@@ -15,11 +15,11 @@ app/
 
 ## Packaging rules
 
-- Prefer a solution package when the lesson requires app, flow, connection-reference or environment-variable dependencies.
-- An `.msapp` copy may be supplied for simple canvas-only learning checkpoints.
+- Prefer a solution package when a lesson requires an app, flow, connection reference or environment variable.
+- An `.msapp` copy may be supplied for a simple canvas-only checkpoint.
 - Keep exported packages free of credentials and real organisational data.
 - Record the Power Apps authoring version used for validation.
 - Include import instructions and known limitations beside every package.
 - Do not treat generated `.pa.yaml` files as universally editable source outside the supported Power Platform Git Integration workflow.
 
-No binary app package is included in the foundation release because Days 1–3 intentionally teach learners to build the shell themselves.
+Until companion packages are published, use the completed daily lessons, the [SharePoint schema](../docs/sharepoint-schema.md) and the [sample data](../assets/sample-data/README.md) as the reproducible source of truth.

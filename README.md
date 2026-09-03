@@ -56,33 +56,33 @@ Every lesson follows the same rhythm:
 | 01 | [Welcome to Power Apps](01_Day_Welcome/README.md) | Complete |
 | 02 | [Power Apps Studio and your app shell](02_Day_Power_Apps_Studio/README.md) | Complete |
 | 03 | [Controls, properties and behaviours](03_Day_Controls_Properties_Behaviours/README.md) | Complete |
-| 04 | [Power Fx fundamentals](04_Day_Power_Fx_Fundamentals/README.md) | Lesson brief |
-| 05 | [Variables and collections](05_Day_Variables_Collections/README.md) | Lesson brief |
-| 06 | [Responsive containers](06_Day_Responsive_Containers/README.md) | Lesson brief |
-| 07 | [Theme and design system](07_Day_Theme_Design_System/README.md) | Lesson brief |
-| 08 | [Designing the data model](08_Day_Data_Model/README.md) | Lesson brief |
-| 09 | [Building the SharePoint backend](09_Day_SharePoint_Backend/README.md) | Lesson brief |
-| 10 | [Connecting to data](10_Day_Connecting_Data/README.md) | Lesson brief |
-| 11 | [Records and tables](11_Day_Records_Tables/README.md) | Lesson brief |
-| 12 | [Galleries](12_Day_Galleries/README.md) | Lesson brief |
-| 13 | [Search, filter and sort](13_Day_Search_Filter_Sort/README.md) | Lesson brief |
-| 14 | [Delegation](14_Day_Delegation/README.md) | Lesson brief |
-| 15 | [Forms and form modes](15_Day_Forms/README.md) | Lesson brief |
-| 16 | [Patch and CRUD](16_Day_Patch_CRUD/README.md) | Lesson brief |
-| 17 | [Validation](17_Day_Validation/README.md) | Lesson brief |
-| 18 | [Error handling and recovery](18_Day_Error_Handling/README.md) | Lesson brief |
-| 19 | [Complex fields and relationships](19_Day_Complex_Fields/README.md) | Lesson brief |
-| 20 | [Attachments and media](20_Day_Attachments_Media/README.md) | Lesson brief |
-| 21 | [Users, roles and permissions](21_Day_Users_Roles/README.md) | Lesson brief |
-| 22 | [Components and navigation](22_Day_Components_Navigation/README.md) | Lesson brief |
-| 23 | [Responsive mobile experience](23_Day_Responsive_Mobile/README.md) | Lesson brief |
-| 24 | [Professional UX states](24_Day_UX_States/README.md) | Lesson brief |
-| 25 | [Power Automate approval](25_Day_Power_Automate_Approval/README.md) | Lesson brief |
-| 26 | [Notifications and status updates](26_Day_Notifications_Status/README.md) | Lesson brief |
-| 27 | [Performance optimisation](27_Day_Performance/README.md) | Lesson brief |
-| 28 | [Testing and debugging](28_Day_Testing_Debugging/README.md) | Lesson brief |
-| 29 | [Solutions, sharing and deployment](29_Day_Deployment/README.md) | Lesson brief |
-| 30 | [Final challenge and demonstration](30_Day_Final_Challenge/README.md) | Lesson brief |
+| 04 | [Power Fx fundamentals](04_Day_Power_Fx_Fundamentals/README.md) | Complete |
+| 05 | [Variables and collections](05_Day_Variables_Collections/README.md) | Complete |
+| 06 | [Responsive containers](06_Day_Responsive_Containers/README.md) | Complete |
+| 07 | [Theme and design system](07_Day_Theme_Design_System/README.md) | Complete |
+| 08 | [Designing the data model](08_Day_Data_Model/README.md) | Complete |
+| 09 | [Building the SharePoint backend](09_Day_SharePoint_Backend/README.md) | Complete |
+| 10 | [Connecting to data](10_Day_Connecting_Data/README.md) | Complete |
+| 11 | [Records and tables](11_Day_Records_Tables/README.md) | Complete |
+| 12 | [Galleries](12_Day_Galleries/README.md) | Complete |
+| 13 | [Search, filter and sort](13_Day_Search_Filter_Sort/README.md) | Complete |
+| 14 | [Delegation](14_Day_Delegation/README.md) | Complete |
+| 15 | [Forms and form modes](15_Day_Forms/README.md) | Complete |
+| 16 | [Patch and CRUD](16_Day_Patch_CRUD/README.md) | Complete |
+| 17 | [Validation](17_Day_Validation/README.md) | Complete |
+| 18 | [Error handling and recovery](18_Day_Error_Handling/README.md) | Complete |
+| 19 | [Complex fields and relationships](19_Day_Complex_Fields/README.md) | Complete |
+| 20 | [Attachments and media](20_Day_Attachments_Media/README.md) | Complete |
+| 21 | [Users, roles and permissions](21_Day_Users_Roles/README.md) | Complete |
+| 22 | [Components and navigation](22_Day_Components_Navigation/README.md) | Complete |
+| 23 | [Responsive mobile experience](23_Day_Responsive_Mobile/README.md) | Complete |
+| 24 | [Professional UX states](24_Day_UX_States/README.md) | Complete |
+| 25 | [Power Automate approval](25_Day_Power_Automate_Approval/README.md) | Complete |
+| 26 | [Notifications and status updates](26_Day_Notifications_Status/README.md) | Complete |
+| 27 | [Performance optimisation](27_Day_Performance/README.md) | Complete |
+| 28 | [Testing and debugging](28_Day_Testing_Debugging/README.md) | Complete |
+| 29 | [Solutions, sharing and deployment](29_Day_Deployment/README.md) | Complete |
+| 30 | [Final challenge and demonstration](30_Day_Final_Challenge/README.md) | Complete |
 
 ## Before you begin
 
@@ -95,6 +95,8 @@ You need:
 - A desktop browser for the building exercises
 
 Read [Getting started](docs/getting-started.md) before Day 1 and [Control baseline](docs/control-baseline.md) before copying formulas.
+
+Instructors can use the [facilitation guide](docs/instructor-guide.md), and learners can keep the [progress tracker](templates/learner-progress.md).
 
 ## Repository guide
 

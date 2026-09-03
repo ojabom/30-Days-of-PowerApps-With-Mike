@@ -24,6 +24,20 @@ Create these lists in an approved learning site. Use the names exactly as writte
 
 Recommended indexes: `IsActive`, `CategoryCode`.
 
+## ServiceDeskUsers
+
+| Column | Type | Required | Notes |
+| --- | --- | ---: | --- |
+| `Title` | Single line of text | Yes | User display name |
+| `UserEmail` | Single line of text | Yes | Store lowercase; enforce unique values where appropriate |
+| `AppRole` | Choice | Yes | Requester, Approver, Administrator |
+| `IsActive` | Yes/No | Yes | Default Yes |
+| `Notes` | Multiple lines of text | No | Non-sensitive administration note |
+
+Recommended indexes: `UserEmail`, `IsActive`, `AppRole`.
+
+This list configures the application experience. It does not replace SharePoint list, item or site permissions.
+
 ## ServiceRequests
 
 | Column | Type | Required | Notes |

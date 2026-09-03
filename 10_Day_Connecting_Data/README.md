@@ -1,25 +1,96 @@
 # Day 10 — Connecting to Data
 
-**Status:** Lesson brief
-**Capstone milestone:** Connect the app to SharePoint and display a verified record count.
+**Estimated time:** 90 minutes
 
-## Planned outcomes
+**Capstone milestone:** Connect all lists and add transparent refresh and connectivity feedback.
 
-- Distinguish connectors, connections and data sources
-- Add and refresh SharePoint data sources
-- Recognise connection and permission failures
-- Avoid loading everything into collections by default
+## Learning outcomes
+
+- Distinguish connector, connection and data source
+- Add SharePoint data sources
+- Refresh related data deliberately
+- Diagnose permission and wrong-site problems
 
 ## Guided build
 
-Connect the three lists, inspect their records and add a diagnostic count and last-refresh experience.
+In **Data → Add data**, select SharePoint, the approved connection and exact learning site. Add `RequestCategories`, `ServiceDeskUsers`, `ServiceRequests` and `RequestActivities`.
 
-## Exercise direction
+Prove each source with a temporary gallery whose `Items` is the source and whose template uses `ThisItem.Title`.
 
-- **Level 1:** add and refresh a connection
-- **Level 2:** build a safe refresh action
-- **Level 3:** explain when a collection is and is not justified
+Add `lblConnectionStatus.Text`:
 
-## Official starting point
+```powerfx
+If(Connection.Connected, "Online", "Offline — current information may be unavailable")
+```
 
-- [Add data connections to canvas apps](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/add-data-connection)
+Do not promise offline editing; this challenge does not implement SharePoint conflict resolution.
+
+Add `btnRefreshRequests.OnSelect`:
+
+```powerfx
+IfError(
+    Concurrent(
+        Refresh(ServiceRequests),
+        Refresh(RequestCategories),
+        Refresh(ServiceDeskUsers),
+        Refresh(RequestActivities)
+    );
+    Set(gblLastRefreshOn, Now());
+    Notify("Information refreshed.", NotificationType.Success),
+    Notify("Refresh failed. Check access and try again.", NotificationType.Error)
+)
+```
+
+If Studio reports locale separators or result-type issues, follow its suggestions and test each branch. Display the last successful refresh:
+
+```powerfx
+If(
+    IsBlank(gblLastRefreshOn),
+    "Not refreshed during this session",
+    "Last refreshed " & Text(gblLastRefreshOn, "dd mmm yyyy, hh:mm")
+)
+```
+
+Do not copy full lists into collections without a measured reason. Collections can be stale, incomplete and change delegation behaviour.
+
+## Common mistakes
+
+| Problem | Fix |
+| --- | --- |
+| List not found | Verify exact site and list access |
+| App works only for maker | Grant underlying SharePoint permission |
+| Old values remain | Add purposeful `Refresh` |
+| Slow startup | Remove unnecessary full-list preloads |
+
+## Exercises
+
+- **Level 1 — Follow:** Connect and display active categories.
+- **Level 2 — Modify:** Disable refresh while offline and explain why.
+- **Level 3 — Build:** Build a temporary diagnostics panel with connection, source and refresh information.
+
+## Completion checklist
+
+- [ ] All sources connect
+- [ ] Read access was verified
+- [ ] Refresh feedback is honest
+- [ ] Underlying permissions are understood
+- [ ] Saved as `Day 10 - Connected SharePoint data`
+
+## Knowledge check
+
+1. What is a connection? 2. Does app sharing grant list access? 3. Why avoid automatic full-list caches?
+
+<details><summary>Suggested answers</summary>
+
+1. An authenticated service instance. 2. No. 3. They can be incomplete, stale and memory-heavy.
+
+</details>
+
+## Next
+
+Day 11 works with records, tables and record scope.
+
+## Official references
+
+- [Add data connections](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/add-data-connection)
+- [Understand data sources](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/working-with-data-sources)

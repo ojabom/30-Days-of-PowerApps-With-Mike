@@ -1,0 +1,4 @@
+Title,UserEmail,AppRole,IsActive,Notes
+Amina Yusuf,amina.yusuf@example.com,Requester,TRUE,Fictional learner record
+Daniel Mensah,daniel.mensah@example.com,Approver,TRUE,Fictional learner record
+Lina Haddad,lina.haddad@example.com,Administrator,TRUE,Fictional learner record

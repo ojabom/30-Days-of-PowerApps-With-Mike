@@ -1,25 +1,72 @@
 # Day 27 — Performance Optimisation
 
-**Status:** Lesson brief
-**Capstone milestone:** Reduce unnecessary loading and make performance decisions from evidence.
+**Estimated time:** 120 minutes
 
-## Planned outcomes
+**Capstone milestone:** Improve launch and interaction performance from evidence rather than guesswork.
 
-- Recognise costly app-start and screen-visible patterns
-- Use `Concurrent` where operations are genuinely independent
-- Query only the data needed
-- Use Monitor and timing evidence before optimising
+## Learning outcomes
 
-## Guided build
+- Recognise costly startup and screen patterns
+- Use Monitor to find repeated calls and large payloads
+- Use `Concurrent` only for independent work
+- Reduce chatty formulas and unnecessary collections
 
-Measure launch and navigation behaviour, simplify startup work and repair avoidable repeated queries.
+## Guided audit
 
-## Exercise direction
+1. Record a baseline launch and core-journey observation.
+2. Open Live Monitor and run launch, My Requests, search, detail and submit journeys.
+3. Identify repeated connector calls, delegation failures, slow screens and avoidable media.
+4. Remove unused sources, variables and media.
+5. Move only truly required startup work to `App.OnStart`; prefer named formulas for declarative configuration.
+6. Use `Concurrent` for independent refreshes or initialisations, never for operations with ordering dependencies.
+7. Enable delayed search output where the chosen text control supports it, or apply a deliberate search action for costly queries.
+8. Keep gallery templates light and avoid repeated `LookUp` calls per row where a better data model can supply the value.
 
-- **Level 1:** identify a repeated query
-- **Level 2:** parallelise safe independent work
-- **Level 3:** produce a before-and-after performance note with evidence
+Add purposeful tracing during diagnosis:
 
-## Official starting point
+```powerfx
+Trace(
+    "Requests screen opened",
+    TraceSeverity.Information,
+    { UserRole: gblCurrentRole, ViewMode: locViewMode }
+)
+```
 
-- [Performance considerations for Power Apps](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/app-performance-considerations)
+Do not trace confidential field values.
+
+## Verification
+
+Repeat the exact baseline journey. Record what changed, why it changed and what remains limited. “Feels faster” is not sufficient evidence.
+
+## Exercises
+
+- **Level 1 — Follow:** Remove one repeated query.
+- **Level 2 — Modify:** Parallelise two verified independent operations.
+- **Level 3 — Build:** Produce a before/after note from Monitor evidence.
+
+## Completion checklist
+
+- [ ] Baseline and repeat journey match
+- [ ] Delegation warnings are addressed
+- [ ] Startup contains only required work
+- [ ] No confidential trace data exists
+- [ ] Improvements have evidence
+
+## Knowledge check
+
+1. When is `Concurrent` unsafe? 2. Why can per-row lookups be expensive? 3. What makes an optimisation credible?
+
+<details><summary>Suggested answers</summary>
+
+1. When one operation depends on another. 2. Each visible row can trigger extra calls. 3. Repeatable before/after evidence.
+
+</details>
+
+## Next
+
+Day 28 creates a repeatable quality suite.
+
+## Official references
+
+- [Performance considerations](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/app-performance-considerations)
+- [Trace function](https://learn.microsoft.com/en-us/power-platform/power-fx/reference/function-trace)
