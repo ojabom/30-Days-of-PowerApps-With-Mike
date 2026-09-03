@@ -1,0 +1,7 @@
+RequestReference,Title,Description,CategoryCode,Priority,RequestStatus,RequestedByName,RequestedByEmail,SubmittedOn,RequiredBy
+SR-0001,Replace damaged monitor,The display flickers and prevents normal work,IT,High,Submitted,Amina Yusuf,amina.yusuf@example.com,2026-08-18T09:15:00Z,2026-08-21
+SR-0002,Repair meeting room light,Two ceiling lights are not working in Meeting Room B,FAC,Normal,In Progress,Daniel Mensah,daniel.mensah@example.com,2026-08-19T07:45:00Z,2026-08-26
+SR-0003,Employment letter,Please provide a standard employment confirmation letter,HR,Normal,Approved,Lina Haddad,lina.haddad@example.com,2026-08-20T11:30:00Z,2026-08-27
+SR-0004,Clarify expense rejection,The travel expense was returned without a clear reason,FIN,High,Awaiting Information,Samuel Okoro,samuel.okoro@example.com,2026-08-21T12:10:00Z,2026-08-24
+SR-0005,Replace keyboard,Several keys no longer respond consistently,IT,Low,Completed,Maryam Al Balushi,maryam.balushi@example.com,2026-08-15T06:55:00Z,2026-08-29
+SR-0006,Air conditioning too warm,The open workspace temperature is uncomfortable during the afternoon,FAC,Urgent,Submitted,Omar Said,omar.said@example.com,2026-08-22T10:05:00Z,2026-08-22

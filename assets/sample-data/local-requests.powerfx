@@ -1,0 +1,46 @@
+// Use during the collection lessons before SharePoint is connected.
+// Run from a temporary button or the lesson location specified by the instructor.
+
+ClearCollect(
+    colSampleRequests,
+    {
+        RequestReference: "SR-0001",
+        Title: "Replace damaged monitor",
+        Description: "The display flickers and prevents normal work.",
+        CategoryCode: "IT",
+        Priority: "High",
+        RequestStatus: "Submitted",
+        RequestedByName: "Amina Yusuf",
+        SubmittedOn: Date(2026, 8, 18) + Time(9, 15, 0)
+    },
+    {
+        RequestReference: "SR-0002",
+        Title: "Repair meeting room light",
+        Description: "Two ceiling lights are not working in Meeting Room B.",
+        CategoryCode: "FAC",
+        Priority: "Normal",
+        RequestStatus: "In Progress",
+        RequestedByName: "Daniel Mensah",
+        SubmittedOn: Date(2026, 8, 19) + Time(7, 45, 0)
+    },
+    {
+        RequestReference: "SR-0003",
+        Title: "Employment letter",
+        Description: "Please provide a standard employment confirmation letter.",
+        CategoryCode: "HR",
+        Priority: "Normal",
+        RequestStatus: "Approved",
+        RequestedByName: "Lina Haddad",
+        SubmittedOn: Date(2026, 8, 20) + Time(11, 30, 0)
+    },
+    {
+        RequestReference: "SR-0004",
+        Title: "Clarify expense rejection",
+        Description: "The travel expense was returned without a clear reason.",
+        CategoryCode: "FIN",
+        Priority: "High",
+        RequestStatus: "Awaiting Information",
+        RequestedByName: "Samuel Okoro",
+        SubmittedOn: Date(2026, 8, 21) + Time(12, 10, 0)
+    }
+)

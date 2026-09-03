@@ -1,0 +1,17 @@
+# Power Apps exports and temporary files
+*.tmp
+*.bak
+*.log
+
+# Local environment and secret files
+.env
+.env.*
+!.env.example
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/

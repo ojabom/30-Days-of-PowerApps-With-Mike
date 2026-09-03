@@ -1,0 +1,6 @@
+Title,CategoryCode,Description,DefaultTargetDays,IsActive,SortOrder
+IT Support,IT,Devices software access and technical assistance,3,TRUE,1
+Facilities,FAC,Workplace maintenance furniture and building services,5,TRUE,2
+People Services,HR,Employee documentation and general people services,5,TRUE,3
+Finance,FIN,Internal finance queries and transaction support,4,TRUE,4
+General,GEN,Requests that do not match another active category,5,TRUE,99
