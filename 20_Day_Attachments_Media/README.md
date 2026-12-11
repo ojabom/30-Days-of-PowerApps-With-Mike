@@ -6,7 +6,7 @@
 
 ## Learning outcomes
 
-- Use the SharePoint attachments control in its supported form context
+- Use the attachments control inside a form, and know the modern option outside one
 - Display attachment count and empty state
 - Apply file-policy guidance
 - Distinguish app media from record attachments
@@ -15,7 +15,11 @@
 
 Ensure attachments are enabled on `ServiceRequests`. Add the Attachments field to `frmRequest` through the form field pane. Rename the inner control `attRequestFiles` only if doing so does not break card formulas.
 
-The attachment control must remain inside the form to add or remove SharePoint list attachments. Saving is performed with `SubmitForm(frmRequest)`, not a standalone attachment `Patch`.
+In this lesson the attachments control stays inside `frmRequest`, and `SubmitForm(frmRequest)` saves the files together with the rest of the request.
+
+> **What changed in 2026:** the **modern Attachments control** is now generally available, and it can also be used *outside* a form and saved with `Patch` (for example `Patch(ServiceRequests, gblSelectedRequest, { Attachments: attQuickFiles.Attachments })`). It adds `MaxAttachmentSize`, `AcceptedFileTypes` and `AttachmentsCount`. Use the form approach for this course so the save stays in one place, and treat the standalone pattern as an optional extra.
+
+Set `AcceptedFileTypes` (for example `.pdf,.png,.jpg,.docx`) and `MaxAttachmentSize` on the control so users can't pick files the business doesn't accept.
 
 Add helper text describing allowed business content, naming, size and privacy expectations. Display count:
 
@@ -62,7 +66,7 @@ Create a request with zero, one and multiple safe files. Edit the record, remove
 
 ## Knowledge check
 
-1. Why must the control remain inside a form? 2. What saves its changes? 3. Is app media the same as record attachments?
+1. Why do we keep the control inside the form in this course? 2. What saves its changes? 3. Is app media the same as record attachments?
 
 <details><summary>Suggested answers</summary>
 
@@ -77,3 +81,4 @@ Day 21 creates role-aware experiences while keeping security at the data source.
 ## Official reference
 
 - [Attachments control](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/control-attachments)
+- [Modern attachments control](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments)

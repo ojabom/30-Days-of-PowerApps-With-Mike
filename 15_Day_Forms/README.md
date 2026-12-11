@@ -46,7 +46,7 @@ ResetForm(frmRequest);
 Back(ScreenTransition.UnCover)
 ```
 
-Set `frmRequest.OnSuccess`:
+Set a first version of `frmRequest.OnSuccess` (Day 16 adds the request reference and Day 18 gives the final version):
 
 ```powerfx
 Set(gblSelectedRequest, Self.LastSubmit);

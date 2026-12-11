@@ -38,19 +38,30 @@ AppTheme = {
 
 Follow Studio’s locale separator guidance if required. Apply tokens such as `AppTheme.Color.Background`, `AppTheme.Color.Text` and `AppTheme.Space.M` across the shell.
 
-For status colour:
+Before you build the theme tokens, turn on modern theming: **Settings → Updates → New → Modern controls and themes**, then pick a starting theme from **Themes** on the command bar. Modern controls read colours from `App.Theme`; your `AppTheme` tokens below cover everything the built-in theme doesn't (status colours, spacing, radii) and the classic controls you still use.
+
+For status colour, define a **user-defined function** once in **App → Formulas** (user-defined functions are generally available) instead of copying the same `Switch` into every gallery:
 
 ```powerfx
-Switch(
-    ThisItem.RequestStatus,
-    "Approved", AppTheme.Color.Success,
-    "Completed", AppTheme.Color.Success,
-    "Rejected", AppTheme.Color.Danger,
-    "Awaiting Information", AppTheme.Color.Warning,
-    "Submitted", AppTheme.Color.Info,
-    AppTheme.Color.TextMuted
-)
+StatusColor(status: Text): Color =
+    Switch(
+        status,
+        "Approved", AppTheme.Color.Success,
+        "Completed", AppTheme.Color.Success,
+        "Rejected", AppTheme.Color.Danger,
+        "Awaiting Information", AppTheme.Color.Warning,
+        "Submitted", AppTheme.Color.Info,
+        AppTheme.Color.TextMuted
+    );
 ```
+
+Then use it wherever a status appears. `RequestStatus` is a SharePoint **choice** column (Day 9), so read its text with `.Value`:
+
+```powerfx
+StatusColor(ThisItem.RequestStatus.Value)
+```
+
+If you're still on the local `colRequests` sample data from Day 5, where status is plain text, use `StatusColor(ThisItem.RequestStatus)` until you switch to SharePoint on Day 10.
 
 Keep the visible status word; colour is reinforcement, not the only meaning. Review default, hover, pressed, focus and disabled states.
 
@@ -61,6 +72,7 @@ Keep the visible status word; colour is reinforcement, not the only meaning. Rev
 | Only some controls update | Replace leftover literal values |
 | Status disappears without colour | Retain text or labelled icon meaning |
 | Theme is huge | Keep repeated, semantic decisions only |
+| Status colour is always grey after Day 10 | The column is a choice: pass `ThisItem.RequestStatus.Value` |
 
 ## Exercises
 
@@ -93,3 +105,5 @@ Day 8 designs the data model.
 
 - [App object](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/app-object)
 - [Accessibility checker](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/accessibility-checker)
+- [User-defined functions](https://learn.microsoft.com/en-us/power-platform/power-fx/reference/object-app#formulas-property)
+- [Use themes in Power Apps](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/modern-controls/modern-theming)

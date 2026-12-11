@@ -69,7 +69,7 @@ Inside `conRequestInputs`:
 3. Set its accessible label to `Request title`.
 4. Set its hint or placeholder text to `Example: Replace damaged monitor`.
 
-Modern control formula examples below use `txtRequestTitle.Value`. If your selected control exposes entered text through `Text`, replace `.Value` with `.Text` for that control only.
+Both the modern and classic text input expose the entered text through `Text`, so formulas below use `txtRequestTitle.Text`. The modern text input updates `Text` as you type by default (`TriggerOutput` = `Keypress`); inside a form it defaults to `Delayed`. `OnChange` fires when the control loses focus.
 
 ### Step 3 — Add priority selection
 
@@ -81,7 +81,7 @@ Modern control formula examples below use `txtRequestTitle.Value`. If your selec
 ["Low", "Normal", "High", "Urgent"]
 ```
 
-4. Set the default selection to `Normal` using the property supported by your chosen dropdown.
+4. Set the default selection to `Normal`. On the modern dropdown the property is `Default` (it was called `DefaultSelectedItems` in earlier releases, so older tutorials still show that name): set it to `"Normal"`. The modern dropdown is still in preview; if it misbehaves, the classic dropdown uses the same `Default` property.
 5. Set an accessible label that explains the purpose rather than repeating a decorative heading.
 
 ### Step 4 — Build the live preview
@@ -96,9 +96,9 @@ Add `lblRequestPreview` and set `Text` to:
 
 ```powerfx
 If(
-    IsBlank(Trim(txtRequestTitle.Value)),
+    IsBlank(Trim(txtRequestTitle.Text)),
     "Your request title will appear here",
-    txtRequestTitle.Value
+    txtRequestTitle.Text
 )
 ```
 
@@ -154,7 +154,7 @@ Set its `DisplayMode` property:
 
 ```powerfx
 If(
-    IsBlank(Trim(txtRequestTitle.Value)),
+    IsBlank(Trim(txtRequestTitle.Text)),
     DisplayMode.Disabled,
     DisplayMode.Edit
 )
@@ -177,7 +177,7 @@ The button should become available automatically when the user enters a non-blan
 
 ```powerfx
 If(
-    IsBlank(Trim(txtRequestTitle.Value)),
+    IsBlank(Trim(txtRequestTitle.Text)),
     DisplayMode.Disabled,
     DisplayMode.Edit
 )
@@ -234,7 +234,7 @@ Require both title and description before enabling Continue. The description mus
 Suggested building blocks:
 
 ```powerfx
-Len(Trim(txtRequestDescription.Value)) >= 20
+Len(Trim(txtRequestDescription.Text)) >= 20
 ```
 
 ### Level 3 — Build
@@ -272,7 +272,7 @@ Add a visual priority indicator whose text and colour change for Low, Normal, Hi
 Show a live character count below the description input:
 
 ```powerfx
-Len(txtRequestDescription.Value) & " characters"
+Len(txtRequestDescription.Text) & " characters"
 ```
 
 Add a helpful message when fewer than 20 characters have been entered.

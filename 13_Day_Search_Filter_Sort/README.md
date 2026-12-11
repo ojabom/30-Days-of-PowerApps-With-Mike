@@ -26,7 +26,7 @@ Use this initial gallery formula, adapting `.Value`/`.Text` to the selected cont
 ```powerfx
 With(
     {
-        query: Trim(txtSearchRequests.Value),
+        query: Trim(txtSearchRequests.Text),
         status: drpStatusFilter.Selected.Value,
         priority: drpPriorityFilter.Selected.Value
     },

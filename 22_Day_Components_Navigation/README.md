@@ -13,6 +13,8 @@
 
 ## Guided build
 
+First check that **enhanced component properties** are on: **Settings → Updates → New → Enhanced component properties**. It's on by default for new apps; turn it on for older ones. It's what lets a component have behaviour (event) properties like `OnNavigate` below.
+
 Create `cmpAppNavigation`. Add input properties for:
 
 - `Items` — navigation table

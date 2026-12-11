@@ -18,10 +18,10 @@ Create local validation named values in the submit behaviour:
 ```powerfx
 With(
     {
-        titleValid: Len(Trim(txtRequestTitle.Value)) >= 8,
-        descriptionValid: Len(Trim(txtRequestDescription.Value)) >= 20,
+        titleValid: Len(Trim(txtRequestTitle.Text)) >= 8,
+        descriptionValid: Len(Trim(txtRequestDescription.Text)) >= 20,
         requiredDateValid: IsBlank(dteRequiredBy.SelectedDate) || dteRequiredBy.SelectedDate >= Today(),
-        urgentDetailValid: drpPriority.Selected.Value <> "Urgent" || Len(Trim(txtRequestDescription.Value)) >= 50
+        urgentDetailValid: drpPriority.Selected.Value <> "Urgent" || Len(Trim(txtRequestDescription.Text)) >= 50
     },
     If(
         !titleValid,
@@ -37,7 +37,7 @@ With(
 )
 ```
 
-Use actual form-card input names after inspecting the form. `SetFocus` has control limitations; if a selected modern control is unsupported, display the summary and move focus to a supported heading or first compatible input.
+Use actual form-card input names after inspecting the form. **`SetFocus` can't target controls inside an edit form, a container, a gallery or a component.** If your inputs live inside `frmRequest` (they do in this course), drop the `SetFocus` calls, show the validation summary at the top of the form, and rely on the error message to point the user to the field. Keep `SetFocus` only for inputs placed directly on the screen, like the Day 16 quick-edit box.
 
 Set submit `DisplayMode` from `frmRequest.Valid` only if disabled-state guidance remains visible. Otherwise keep the action available and explain issues when selected.
 

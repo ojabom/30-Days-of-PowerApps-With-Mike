@@ -34,7 +34,7 @@ Filter(ServiceRequests, RequestedBy.Email = User().Email)
 
 Then add status, priority, search and sorting one at a time. The first addition that introduces a warning identifies the requirement to redesign or document.
 
-Do not “fix” delegation by raising the limit from 500 to 2,000. That changes the size of a possibly incomplete subset.
+Do not “fix” delegation by raising the limit. The default is 500 and the setting now goes up to 10,000, but a bigger number only changes the size of a possibly incomplete subset. It's also slower to load.
 
 ## Decision record
 
@@ -63,7 +63,7 @@ Return the data row limit to its agreed value after testing.
 
 ## Knowledge check
 
-1. Why can nondelegation return believable but wrong results? 2. Does a collection need delegation? 3. Is 2,000 a scale solution?
+1. Why can nondelegation return believable but wrong results? 2. Does a collection need delegation? 3. Is raising the limit to 10,000 a scale solution?
 
 <details><summary>Suggested answers</summary>
 
