@@ -50,7 +50,7 @@ Add `lblRequestSummary.Text`:
 ```powerfx
 With(
     {
-        cleanTitle: Trim(txtRequestTitle.Value),
+        cleanTitle: Trim(txtRequestTitle.Text),
         priority: Coalesce(drpPriority.Selected.Value, "Not selected")
     },
     If(

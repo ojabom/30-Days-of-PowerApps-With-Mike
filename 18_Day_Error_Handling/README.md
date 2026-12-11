@@ -24,14 +24,27 @@ IfError(
 )
 ```
 
-Because form completion is asynchronous, also set:
+Because form completion is asynchronous, replace `frmRequest.OnSuccess` with this final version. It keeps the Day 16 reference assignment (only for new requests) and adds the loading reset:
 
 ```powerfx
 UpdateContext({ locSaving: false });
-Set(gblSelectedRequest, Self.LastSubmit);
-Notify("Request saved.", NotificationType.Success);
+Set(
+    gblSelectedRequest,
+    If(
+        IsBlank(Self.LastSubmit.RequestReference),
+        Patch(
+            ServiceRequests,
+            Self.LastSubmit,
+            { RequestReference: "SR-" & Text(Self.LastSubmit.ID, "000000") }
+        ),
+        Self.LastSubmit
+    )
+);
+Notify("Request " & gblSelectedRequest.RequestReference & " saved.", NotificationType.Success);
 Back(ScreenTransition.UnCover)
 ```
+
+> This is the version of `OnSuccess` the rest of the course uses. If you skipped Day 16, don't drop the `Patch`: without it new requests never get an `SR-` reference.
 
 ```powerfx
 frmRequest.OnFailure = UpdateContext({ locSaving: false }); Notify(Coalesce(Self.Error, "Save failed."), NotificationType.Error)
@@ -41,7 +54,7 @@ Disable the submit control while `locSaving` is true and show a loading label. F
 
 ```powerfx
 IfError(
-    Patch(ServiceRequests, gblSelectedRequest, { Title: Trim(txtQuickTitle.Value) });
+    Patch(ServiceRequests, gblSelectedRequest, { Title: Trim(txtQuickTitle.Text) });
     Notify("Title updated.", NotificationType.Success),
     Notify("Update failed. Your entered value remains available; try again.", NotificationType.Error)
 )

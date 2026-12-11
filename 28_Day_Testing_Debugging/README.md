@@ -7,7 +7,7 @@
 ## Learning outcomes
 
 - Use App checker, Accessibility checker and Monitor
-- Build repeatable Test Studio cases
+- Automate key journeys with Playwright, the supported replacement for Test Studio
 - Record defects with reproduction and expected behaviour
 - Execute a role-and-device test matrix
 
@@ -21,9 +21,14 @@ Run App checker and Accessibility checker. Resolve errors first, then warnings. 
 
 Run Live Monitor while performing launch, filter, open, edit, attach, submit, approve/reject and refresh. Investigate errors and unexpected data calls.
 
-### Test Studio suite
+### Automated tests with Playwright
 
-Create tests for:
+> **Test Studio is being retired (Message center MC1582700).** From 5 February 2027 you can't create or edit Test Studio tests, from 5 March 2027 they stop running, and on 2 April 2027 Test Studio is removed. Power Apps Test Engine was deprecated in April 2026. Microsoft's recommended path is the **Power Platform Playwright samples**. If you already have Test Studio tests, export them before February 2027 and rebuild them in Playwright.
+
+1. Install Node.js LTS and VS Code, then clone the Power Platform Playwright samples repository linked in the references below.
+2. Follow its README to sign in with a **test account** (never your admin account) and point it at the published app URL in your recording environment.
+3. Give each control you test a stable name. Playwright finds canvas controls by name, for example `canvasFrame.locator('[data-control-name="btnSubmitRequest"]')`, so the `txt`/`btn`/`gal` naming convention from Day 3 pays off here.
+4. Write one test per journey:
 
 1. App launches to a usable screen.
 2. Blank request cannot submit.
@@ -34,7 +39,7 @@ Create tests for:
 7. Approver can decide an eligible request.
 8. Repeated submit does not duplicate.
 
-Use test data that can be recreated. Do not point automation at production.
+Run the suite before every publish. Use test data that can be recreated. Do not point automation at production.
 
 ### Manual matrix
 
@@ -50,7 +55,7 @@ Record every defect with steps, expected result, actual result, severity and evi
 ## Exercises
 
 - **Level 1 — Follow:** Resolve all App checker errors.
-- **Level 2 — Modify:** Automate the blank and valid submission tests.
+- **Level 2 — Modify:** Automate the blank and valid submission tests in Playwright.
 - **Level 3 — Build:** Execute the full matrix and publish a release recommendation.
 
 ## Completion checklist
@@ -77,5 +82,9 @@ Day 29 packages, shares and deploys the tested solution.
 
 ## Official references
 
-- [Test Studio](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/test-studio)
+- [Test Studio (retiring in 2027)](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/test-studio)
+- [Power Platform Playwright samples (Microsoft Learn)](https://learn.microsoft.com/power-platform/developer/playwright-samples/overview)
+- [Test canvas apps with Playwright](https://learn.microsoft.com/power-platform/developer/playwright-samples/canvas-application)
+- [Power Platform Playwright samples repository](https://github.com/microsoft/power-platform-playwright-samples)
+- [Monitor for canvas apps](https://learn.microsoft.com/en-us/power-apps/maker/monitor-canvasapps)
 - [Accessibility checker](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/accessibility-checker)

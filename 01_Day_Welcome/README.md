@@ -47,6 +47,8 @@ Today, you create the foundation only.
 2. Use the environment picker to select your approved learning environment.
 3. Do not continue if the selected environment is production and you have not been authorised to build there.
 
+> **Which environment should I use in 2027?** Unmanaged developer environments created with the Power Apps Developer Plan are deprecated and are suspended from 15 December 2026, and developer environments can no longer be created from the admin center. Most organisations now use **environment routing**, which gives each maker a personal (managed) developer environment the first time they open Power Apps. If your admin has turned it on, you'll land there automatically. Running apps in a managed environment needs a premium licence; a Power Apps trial works for this course. See [docs/getting-started.md](../docs/getting-started.md).
+
 ### Step 2 — Create the app
 
 1. Select **Create**.
@@ -54,6 +56,7 @@ Today, you create the foundation only.
 3. Choose **Responsive**.
 4. Enter `30 Days Service Desk - Your Name` when prompted.
 5. Select **Create**.
+6. Open **Settings → Updates → New** and check that **Modern controls and themes** is on. New apps usually have it on already. The rest of the course uses modern controls.
 
 If the Responsive option is unavailable, create a tablet canvas app. Day 6 will apply the required responsive settings and container structure.
 

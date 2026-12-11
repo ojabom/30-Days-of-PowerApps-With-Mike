@@ -123,7 +123,7 @@ Instructors can use the [facilitation guide](docs/instructor-guide.md), and lear
 
 ## Formula compatibility
 
-Power Apps control properties can differ between modern and classic controls. Each completed lesson identifies its assumed control type and calls out important differences such as a modern text input’s `Value` property versus a classic text input’s `Text` property.
+Power Apps control properties can differ between modern and classic controls. Each completed lesson identifies its assumed control type and calls out differences that matter, such as the modern Dropdown's `Default` property, the modern Combo box selecting multiple items by default, and when a modern text input updates its `Text` value. See [docs/control-baseline.md](docs/control-baseline.md).
 
 Power Fx list separators and chaining separators can also vary by authoring locale. The examples use the English-style comma for function arguments and semicolon for behaviour chaining.
 

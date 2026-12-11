@@ -28,14 +28,18 @@
 On `scrRequests.OnVisible`, determine whether the user has any record using a delegable targeted lookup:
 
 ```powerfx
+UpdateContext({ locLoading: true });
 UpdateContext(
     {
         locHasAnyRequests: !IsBlank(
             LookUp(ServiceRequests, RequestedBy.Email = User().Email, ID)
         )
     }
-)
+);
+UpdateContext({ locLoading: false })
 ```
+
+`locLoading` is true only while the check runs, so the empty state never flashes before the data arrives.
 
 Show empty state when `!locLoading && !locHasAnyRequests`. Show no-results state when `!locLoading && locHasAnyRequests && IsEmpty(galRequestsCompact.AllItems)`.
 

@@ -4,7 +4,7 @@
 ClearCollect(
     colSampleRequests,
     {
-        RequestReference: "SR-0001",
+        RequestReference: "SR-000001",
         Title: "Replace damaged monitor",
         Description: "The display flickers and prevents normal work.",
         CategoryCode: "IT",
@@ -14,7 +14,7 @@ ClearCollect(
         SubmittedOn: Date(2026, 8, 18) + Time(9, 15, 0)
     },
     {
-        RequestReference: "SR-0002",
+        RequestReference: "SR-000002",
         Title: "Repair meeting room light",
         Description: "Two ceiling lights are not working in Meeting Room B.",
         CategoryCode: "FAC",
@@ -24,7 +24,7 @@ ClearCollect(
         SubmittedOn: Date(2026, 8, 19) + Time(7, 45, 0)
     },
     {
-        RequestReference: "SR-0003",
+        RequestReference: "SR-000003",
         Title: "Employment letter",
         Description: "Please provide a standard employment confirmation letter.",
         CategoryCode: "HR",
@@ -34,7 +34,7 @@ ClearCollect(
         SubmittedOn: Date(2026, 8, 20) + Time(11, 30, 0)
     },
     {
-        RequestReference: "SR-0004",
+        RequestReference: "SR-000004",
         Title: "Clarify expense rejection",
         Description: "The travel expense was returned without a clear reason.",
         CategoryCode: "FIN",

@@ -14,7 +14,10 @@ Power Apps currently includes modern and classic controls. Their names may look 
 
 | Purpose | Modern control | Classic control |
 | --- | --- | --- |
-| Read entered text | `txtTitle.Value` | `txtTitle.Text` |
+| Read entered text | `txtTitle.Text` | `txtTitle.Text` |
+| When `Text` updates | `TriggerOutput` (Keypress by default, Delayed in forms) | `DelayOutput` |
+| Dropdown starting value | `Default` (renamed from `DefaultSelectedItems`) | `Default` |
+| Combo box selection mode | `SelectMultiple` (true by default) | `SelectMultiple` |
 | Set initial text | Often `Default` or a control-specific value property | `Default` |
 | Clear an input | `Reset(txtTitle)` | `Reset(txtTitle)` |
 | Handle a click | `OnSelect` | `OnSelect` |
@@ -22,6 +25,10 @@ Power Apps currently includes modern and classic controls. Their names may look 
 | Enable or disable | `DisplayMode` when available | `DisplayMode` |
 
 The exact property list is authoritative in your Power Apps Studio session. Select the control and inspect the property selector before changing a formula.
+
+## Turning on modern controls
+
+New apps: **Settings → Updates → New → Modern controls and themes**. Modern controls are generally available for most controls; the modern Dropdown is still in preview at the time of writing, and the modern Table control is deprecated (move to the Data grid before 1 June 2027). Check the Microsoft Learn page *Modern controls overview* before recording, because control status changes between releases.
 
 ## Locale differences
 

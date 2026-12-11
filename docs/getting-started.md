@@ -14,6 +14,19 @@ Before starting, confirm that you can:
 
 Microsoft’s current blank-app guidance lists access to Power Apps and the Environment Maker role as prerequisites. Your organisation may apply additional policies.
 
+## Environment options in 2027
+
+| Option | Good for | Watch out for |
+| --- | --- | --- |
+| **Personal developer environment through environment routing** | Most learners in a work or Microsoft 365 developer tenant | Your admin turns it on. The environment is managed, so anyone who *runs* the app needs a premium licence (a Power Apps trial is fine for practice). |
+| Trial environment | A quick start when you have no admin help | Expires after 30 days. |
+| Existing sandbox | Teams that already have one | Needs 1 GB of spare Dataverse database capacity to create a new one. |
+| Default environment | Last resort | Shared with everyone in the tenant. Keep the app private and name it clearly. |
+
+Unmanaged developer environments from the Power Apps Developer Plan are deprecated and are suspended from 15 December 2026. Personal environments with Dataverse that sit unused for 60 days are deleted, so open yours at least once a month while you work through the course.
+
+**Admins:** to turn on routing, create an environment group, then go to **Power Platform admin center → Manage → Environment groups → Environment routing**, tick Power Apps and Power Automate cloud flows, and add a rule that points a security group (or Everyone) at that environment group.
+
 ## Browser and authoring setup
 
 - Use a supported desktop browser.
@@ -54,3 +67,5 @@ This becomes your Day 30 portfolio story.
 - [Create a blank canvas app](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/create-blank-app)
 - [Understand Power Apps Studio](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/power-apps-studio)
 - [Canvas apps documentation](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/)
+- [Environment routing](https://learn.microsoft.com/en-us/power-platform/admin/default-environment-routing)
+- [Personal environments](https://learn.microsoft.com/en-us/power-platform/admin/personal-environments-overview)

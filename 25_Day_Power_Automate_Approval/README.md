@@ -16,19 +16,19 @@
 
 Create an instant cloud flow named `flwSubmitServiceRequest` with **Power Apps (V2)** trigger and numeric input `RequestID`.
 
-Add these actions:
+Add these actions in this order. The order matters: an app waits a maximum of **120 seconds** for a flow to respond, and an approval usually takes far longer, so the flow must answer the app *before* it starts waiting.
 
 1. **Get item** from `ServiceRequests` using `RequestID`.
 2. **Guard condition:** continue only when status is Draft or Submitted and no decision has already been recorded.
 3. **Get item** from `RequestCategories` using the request lookup ID.
-4. Validate that an approver email exists; terminate with a controlled failure if not.
+4. Validate that an approver email exists; if not, **Respond to a PowerApp or flow** with `Succeeded = false` and a message, then **Terminate**.
 5. Update status to Submitted only if required.
 6. Create a Submitted activity.
-7. **Start and wait for an approval** assigned to the configured approver.
-8. Branch on the approval outcome.
-9. Update request to Approved or Rejected with decision comment, person and timestamp.
-10. Create the matching activity.
-11. Respond to Power Apps with `Succeeded`, `Status` and `Message`.
+7. **Respond to a PowerApp or flow** with `Succeeded`, `Status` (`Submitted`) and `Message`. The app gets its answer here and moves on; the flow keeps running.
+8. **Start and wait for an approval** assigned to the configured approver.
+9. Branch on the approval outcome.
+10. Update request to Approved or Rejected with decision comment, person and timestamp.
+11. Create the matching activity and send the requester an email (Day 26 builds on this).
 
 Use the SharePoint ID as the flow input. Do not trust title, approver or status supplied by the client when the flow can retrieve them authoritatively.
 
@@ -48,7 +48,7 @@ IfError(
 )
 ```
 
-Your flow may wait longer than an interactive app call permits. If so, use an asynchronous SharePoint-triggered design and show “Submitted” rather than waiting for the final decision in the app.
+Because the response comes before the approval, the app always shows “Submitted” straight away. The final decision arrives later through the request status (Day 26). An alternative is a separate flow triggered when the SharePoint item changes; use that if you need the approval to start even when the app is closed.
 
 ## Verification
 
@@ -74,7 +74,7 @@ Test approval, rejection, missing approver and repeated invocation. The same req
 
 <details><summary>Suggested answers</summary>
 
-1. The flow retrieves trusted current data. 2. Repeating an operation has no unintended duplicate effect. 3. When waiting can exceed the interactive app request window or decisions occur later.
+1. The flow retrieves trusted current data. 2. Repeating an operation has no unintended duplicate effect. 3. Always, for human approvals: an app only waits 120 seconds for a flow's response, so respond first and let the approval continue in the background.
 
 </details>
 
@@ -85,3 +85,4 @@ Day 26 completes notifications and the status timeline.
 ## Official reference
 
 - [Create and test an approval workflow](https://learn.microsoft.com/en-us/power-automate/modern-approvals)
+- [Call flows from canvas apps (120-second limit)](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/working-with-flows)

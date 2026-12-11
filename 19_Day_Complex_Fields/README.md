@@ -27,6 +27,8 @@ ThisItem.Category.Value
 ThisItem.RequestedBy.DisplayName
 ```
 
+Before wiring `cmbCategory`, check its selection mode. The **modern combo box selects multiple items by default** (`SelectMultiple = true`). `Category` is a single-value lookup, so set `SelectMultiple` to `false`; otherwise `cmbCategory.Selected` reads the first of several picks and the user can choose more than the column can store.
+
 Patch choice and lookup values from approved controls:
 
 ```powerfx

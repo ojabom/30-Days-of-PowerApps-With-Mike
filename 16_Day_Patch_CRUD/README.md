@@ -13,7 +13,7 @@
 
 ## Guided build
 
-After a new form submission, assign a user-facing reference from the server ID. In `frmRequest.OnSuccess`:
+After a new form submission, assign a user-facing reference from the server ID. In `frmRequest.OnSuccess` (Day 18 extends this same formula with loading and error handling, so keep it intact):
 
 ```powerfx
 Set(
@@ -36,7 +36,7 @@ Set(
     Patch(
         ServiceRequests,
         gblSelectedRequest,
-        { Title: Trim(txtQuickTitle.Value) }
+        { Title: Trim(txtQuickTitle.Text) }
     )
 )
 ```
